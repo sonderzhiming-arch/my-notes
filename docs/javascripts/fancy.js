@@ -155,17 +155,15 @@
     });
   }
 
-  /* ---------- 内容块滚动浮现 ---------- */
+  /* ---------- 内容块滚动浮现 ----------
+     只给小块内容做：长列表、长表格做浮现动画时浏览器要整块重新绘制，滚到那里会卡一下 */
   const revealSelector = [
     ".md-content .md-typeset > .admonition",
     ".md-content .md-typeset > details",
-    ".md-content .md-typeset > .md-typeset__scrollwrap",
     ".md-content .md-typeset > .highlight",
     ".md-content .md-typeset > blockquote",
-    ".md-content .md-typeset > .tabbed-set",
-    ".md-content .md-typeset > ul",
-    ".md-content .md-typeset > ol",
   ].join(",");
+  const MAX_REVEAL_HEIGHT = 600;
 
   let revealIO = null;
   function reveal() {
@@ -189,6 +187,10 @@
     }
     items.forEach((el) => {
       if (el.hasAttribute("data-fx-reveal")) return;
+      if (el.offsetHeight > MAX_REVEAL_HEIGHT) {
+        el.classList.add("fx-in");
+        return;
+      }
       // 首屏里已经看得见的不做动画，免得一打开页面就闪
       const top = el.getBoundingClientRect().top;
       if (top < window.innerHeight) {
