@@ -1,0 +1,472 @@
+/* ============================================================
+   华彩层：在「墨笺」和润色层之上，加一幅水墨扉页和更多动效
+   - 首页扉页：洒金笺 + 远山 + 流动的云雾 + 朱日 + 浮动的金粉
+   - 首页课程目录：悬停时课程色的墨晕跟着鼠标走
+   - 全站：顶部阅读进度条、内容块滚动浮现、标题笔触、顶栏流光、页脚远山
+   动态元素（云雾、金粉、进度条、数字滚动）由 javascripts/fancy.js 加上
+   从 mkdocs.yml 的 extra_css / extra_javascript 去掉这两行即回到上一版
+   ============================================================ */
+
+:root {
+  --fx-flecks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cg fill='black'%3E%3Ccircle cx='103.6' cy='48.3' r='2.2' fill-opacity='0.38'/%3E%3Cpolygon points='29.6%2C185.5 30.4%2C184.7 30.5%2C188.3 30.9%2C186.8' fill-opacity='0.47'/%3E%3Cpolygon points='21.9%2C186.5 17.7%2C185.8 18.6%2C188.6 17.9%2C187.7' fill-opacity='0.89'/%3E%3Ccircle cx='204.5' cy='119.2' r='1.6' fill-opacity='0.74'/%3E%3Ccircle cx='198.1' cy='158.9' r='1.6' fill-opacity='0.59'/%3E%3Cpolygon points='189.1%2C143.3 186.2%2C145.0 186.4%2C144.8 188.0%2C143.3' fill-opacity='0.49'/%3E%3Ccircle cx='163.8' cy='52.8' r='1' fill-opacity='0.43'/%3E%3Ccircle cx='12.5' cy='213.8' r='1.6' fill-opacity='0.67'/%3E%3Ccircle cx='100.4' cy='222.5' r='1.6' fill-opacity='0.62'/%3E%3Ccircle cx='22.0' cy='30.0' r='1' fill-opacity='0.61'/%3E%3Ccircle cx='19.4' cy='224.5' r='2.2' fill-opacity='0.67'/%3E%3Ccircle cx='142.6' cy='229.3' r='2.2' fill-opacity='0.54'/%3E%3Ccircle cx='113.7' cy='195.5' r='1.2' fill-opacity='0.38'/%3E%3Ccircle cx='41.4' cy='79.2' r='1.2' fill-opacity='0.85'/%3E%3Ccircle cx='53.2' cy='128.5' r='1' fill-opacity='0.84'/%3E%3Ccircle cx='276.5' cy='89.1' r='1.2' fill-opacity='0.89'/%3E%3Cpolygon points='120.1%2C73.8 122.3%2C72.9 118.8%2C73.5 121.0%2C74.1' fill-opacity='0.45'/%3E%3Ccircle cx='305.0' cy='221.0' r='1.6' fill-opacity='0.87'/%3E%3Ccircle cx='236.7' cy='146.1' r='2.2' fill-opacity='0.79'/%3E%3Cpolygon points='130.6%2C32.9 125.3%2C33.5 125.3%2C33.4 127.9%2C34.9' fill-opacity='0.57'/%3E%3Cpolygon points='194.9%2C21.9 195.6%2C21.0 198.5%2C24.5 196.2%2C22.4' fill-opacity='0.69'/%3E%3Ccircle cx='27.5' cy='32.7' r='1' fill-opacity='0.76'/%3E%3Ccircle cx='221.5' cy='165.2' r='0.8' fill-opacity='0.87'/%3E%3Ccircle cx='46.9' cy='173.8' r='0.6' fill-opacity='0.77'/%3E%3Ccircle cx='205.7' cy='29.1' r='1' fill-opacity='0.64'/%3E%3Ccircle cx='113.8' cy='71.3' r='1.6' fill-opacity='0.78'/%3E%3Ccircle cx='71.4' cy='259.7' r='0.8' fill-opacity='0.79'/%3E%3Ccircle cx='236.8' cy='72.6' r='1.6' fill-opacity='0.62'/%3E%3Ccircle cx='316.7' cy='252.8' r='1.2' fill-opacity='0.49'/%3E%3Ccircle cx='306.1' cy='143.1' r='2.2' fill-opacity='0.89'/%3E%3Ccircle cx='116.7' cy='70.5' r='0.8' fill-opacity='0.61'/%3E%3Ccircle cx='154.4' cy='315.3' r='1.6' fill-opacity='0.81'/%3E%3Cpolygon points='208.3%2C256.7 207.1%2C257.4 208.6%2C256.4 206.5%2C257.7' fill-opacity='0.81'/%3E%3Ccircle cx='231.0' cy='148.2' r='2.2' fill-opacity='0.87'/%3E%3Ccircle cx='54.4' cy='40.7' r='0.8' fill-opacity='0.67'/%3E%3Ccircle cx='209.9' cy='195.7' r='1.6' fill-opacity='0.89'/%3E%3Ccircle cx='112.1' cy='175.6' r='0.8' fill-opacity='0.36'/%3E%3Ccircle cx='232.4' cy='32.9' r='2.2' fill-opacity='0.86'/%3E%3Cpolygon points='279.0%2C265.4 277.9%2C264.5 281.0%2C262.6 280.4%2C266.0' fill-opacity='0.37'/%3E%3Ccircle cx='212.0' cy='260.8' r='1.6' fill-opacity='0.58'/%3E%3Ccircle cx='160.5' cy='170.2' r='1.6' fill-opacity='0.63'/%3E%3Ccircle cx='248.5' cy='194.7' r='0.8' fill-opacity='0.44'/%3E%3Ccircle cx='232.1' cy='178.1' r='1' fill-opacity='0.73'/%3E%3Cpolygon points='151.6%2C246.9 154.1%2C246.6 156.8%2C246.7 153.3%2C250.4' fill-opacity='0.38'/%3E%3Ccircle cx='194.0' cy='63.8' r='1' fill-opacity='0.6'/%3E%3Ccircle cx='153.0' cy='301.3' r='2.2' fill-opacity='0.64'/%3E%3C/g%3E%3C/svg%3E");
+  --fx-mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400 L0 250 Q 86 139 171 191 Q 257 102 343 155 Q 429 102 514 176 Q 600 95 686 148 Q 771 92 857 145 Q 943 92 1029 212 Q 1114 160 1200 218 L1200 400 Z' fill='black' fill-opacity='0.22'/%3E%3Cpath d='M0 400 L0 300 Q 67 191 133 233 Q 200 180 267 222 Q 333 145 400 187 Q 467 145 533 231 Q 600 185 667 227 Q 733 178 800 220 Q 867 178 933 258 Q 1000 185 1067 227 Q 1133 174 1200 216 L1200 400 Z' fill='black' fill-opacity='0.4'/%3E%3Cpath d='M0 400 L0 345 Q 50 290 100 318 Q 150 257 200 285 Q 250 257 300 288 Q 350 260 400 298 Q 450 270 500 315 Q 550 250 600 278 Q 650 249 700 277 Q 750 249 800 296 Q 850 268 900 297 Q 950 269 1000 314 Q 1050 286 1100 329 Q 1150 277 1200 305 L1200 400 Z' fill='black' fill-opacity='0.72'/%3E%3C/svg%3E");
+  --fx-mountains-thin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400 L0 250 Q 86 139 171 191 Q 257 102 343 155 Q 429 102 514 176 Q 600 95 686 148 Q 771 92 857 145 Q 943 92 1029 212 Q 1114 160 1200 218 L1200 400 Z' fill='black' fill-opacity='0.35'/%3E%3Cpath d='M0 400 L0 345 Q 50 290 100 318 Q 150 257 200 285 Q 250 257 300 288 Q 350 260 400 298 Q 450 270 500 315 Q 550 250 600 278 Q 650 249 700 277 Q 750 249 800 296 Q 850 268 900 297 Q 950 269 1000 314 Q 1050 286 1100 329 Q 1150 277 1200 305 L1200 400 Z' fill='black' fill-opacity='0.8'/%3E%3C/svg%3E");
+}
+
+[data-md-color-scheme="default"] {
+  --fx-gold: #c39a4c;
+  --fx-gold-soft: #e6c27a;
+  --fx-panel-top: #fbf7ee;
+  --fx-panel-bottom: #f1e8d6;
+  --fx-mount-near: #2b2620;
+  --fx-mount-far: #6b7d84;
+  --fx-sun-1: #ea7a5f;
+  --fx-sun-2: #b03a2a;
+  --fx-sun-glow: rgba(176, 58, 42, 0.28);
+  --fx-mist: rgba(251, 248, 241, 0.85);
+  --fx-flecks-opacity: 0.55;
+}
+
+[data-md-color-scheme="slate"] {
+  --fx-gold: #d9b56a;
+  --fx-gold-soft: #f0d394;
+  --fx-panel-top: #221e1a;
+  --fx-panel-bottom: #17150f;
+  --fx-mount-near: #0d0c0a;
+  --fx-mount-far: #3c4a50;
+  --fx-sun-1: #fff1cf;
+  --fx-sun-2: #d9b56a;
+  --fx-sun-glow: rgba(240, 211, 148, 0.22);
+  --fx-mist: rgba(60, 52, 42, 0.55);
+  --fx-flecks-opacity: 0.45;
+}
+
+/* ============================================================
+   首页扉页：一幅水墨长卷
+   ============================================================ */
+.md-typeset .hero {
+  overflow: hidden;
+  margin: 0.4rem 0 3rem;
+  padding: 3.6rem clamp(1rem, 4vw, 2.6rem) 11.5rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, var(--fx-panel-top), var(--fx-panel-bottom));
+  box-shadow:
+    inset 0 0 0 1px var(--sn-border),
+    0 40px 70px -50px rgba(60, 40, 20, 0.55);
+}
+
+/* 洒金：一层金箔点，随纸面轻轻闪 */
+.md-typeset .hero > .fx-flecks {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--fx-gold);
+  -webkit-mask: var(--fx-flecks) 0 0 / 320px 320px repeat;
+  mask: var(--fx-flecks) 0 0 / 320px 320px repeat;
+  opacity: var(--fx-flecks-opacity);
+  animation: fx-glint 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes fx-glint {
+  from {
+    opacity: calc(var(--fx-flecks-opacity) * 0.55);
+  }
+  to {
+    opacity: var(--fx-flecks-opacity);
+  }
+}
+
+/* 朱日（深色模式下是一轮月） */
+.md-typeset .hero::before {
+  top: 2.4rem;
+  right: 11%;
+  left: auto;
+  z-index: -1;
+  width: clamp(4.5rem, 11vw, 7.5rem);
+  height: clamp(4.5rem, 11vw, 7.5rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, var(--fx-sun-1), var(--fx-sun-2) 72%);
+  box-shadow: 0 0 0 14px color-mix(in srgb, var(--fx-sun-2) 6%, transparent), 0 0 80px 24px var(--fx-sun-glow);
+  opacity: 0.88;
+  transform: none;
+  animation: fx-sun 2.6s var(--sn-ease) 0.2s backwards, fx-float 9s ease-in-out 2.8s infinite alternate;
+}
+
+@keyframes fx-sun {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.8);
+  }
+}
+
+@keyframes fx-float {
+  to {
+    transform: translateY(-0.6rem);
+  }
+}
+
+/* 远山：三层，越远越淡（原来那道底部细线让位给它） */
+.md-typeset .hero::after {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  z-index: -1;
+  height: 50%;
+  margin: 0;
+  background: linear-gradient(to bottom, var(--fx-mount-far), var(--fx-mount-near) 85%);
+  -webkit-mask: var(--fx-mountains) center bottom / 100% 100% no-repeat;
+  mask: var(--fx-mountains) center bottom / 100% 100% no-repeat;
+  opacity: 0.9;
+  animation: fx-mount 2.2s var(--sn-ease) 0.1s backwards;
+  pointer-events: none;
+}
+
+@keyframes fx-mount {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* 云雾：几条模糊的白带在山间慢慢飘 */
+.md-typeset .hero > .fx-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 62%;
+  overflow: hidden;
+  pointer-events: none;
+  animation: none;
+}
+
+.fx-mist i {
+  position: absolute;
+  left: -60%;
+  width: 70%;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--fx-mist), transparent 70%);
+  filter: blur(6px);
+  animation: fx-drift 48s linear infinite;
+}
+
+.fx-mist i:nth-child(1) {
+  bottom: 38%;
+}
+
+.fx-mist i:nth-child(2) {
+  bottom: 18%;
+  height: 3.5rem;
+  animation-duration: 64s;
+  animation-delay: -30s;
+}
+
+.fx-mist i:nth-child(3) {
+  bottom: 52%;
+  width: 50%;
+  height: 3rem;
+  animation-duration: 56s;
+  animation-delay: -12s;
+  opacity: 0.7;
+}
+
+@keyframes fx-drift {
+  to {
+    transform: translateX(260%);
+  }
+}
+
+/* 浮动的金粉（画布由 fancy.js 加上） */
+.md-typeset .hero > .fx-dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: none;
+}
+
+/* 标题：墨色里扫过一道朱砂光 */
+.md-typeset h1.hero__title {
+  background: linear-gradient(
+    110deg,
+    var(--sn-text) 0%,
+    var(--sn-text) 42%,
+    var(--sn-accent) 50%,
+    var(--fx-gold) 54%,
+    var(--sn-text) 62%,
+    var(--sn-text) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sn-rise 0.9s var(--sn-ease) 0.08s backwards, fx-ink-shine 9s ease-in-out 1.6s infinite;
+}
+
+@keyframes fx-ink-shine {
+  0%,
+  55% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.md-typeset .hero__eyebrow {
+  color: var(--sn-accent);
+}
+
+.md-typeset .hero__eyebrow::before,
+.md-typeset .hero__eyebrow::after {
+  width: 3.2rem;
+  background: linear-gradient(90deg, transparent, var(--fx-gold));
+  opacity: 1;
+}
+
+.md-typeset .hero__eyebrow::after {
+  background: linear-gradient(90deg, var(--fx-gold), transparent);
+}
+
+/* 大搜索框：一块半透明的玉 */
+.md-typeset .hero__search {
+  background: color-mix(in srgb, var(--sn-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+}
+
+/* 统计：数字由 fancy.js 从 0 滚到实际值 */
+.md-typeset .hero__stats {
+  position: relative;
+  padding: 0.9rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sn-surface) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-gold) 35%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.md-typeset .hero__stats b {
+  background: linear-gradient(180deg, var(--sn-text) 30%, var(--sn-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   首页课程目录：墨晕跟着鼠标走
+   ============================================================ */
+.md-typeset .grid.cards.course-grid {
+  position: relative;
+}
+
+.md-typeset .grid.cards.course-grid > ul > li {
+  --mx: 30%;
+  --my: 50%;
+  background:
+    linear-gradient(transparent, transparent) no-repeat 0 0 / 100% 100%,
+    linear-gradient(90deg, color-mix(in srgb, var(--course) 11%, transparent), transparent 80%) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.7s var(--sn-ease);
+}
+
+/* 悬停：一抹课程色从左晕开，另有一团墨晕跟着鼠标 */
+.md-typeset .grid.cards.course-grid > ul > li:hover,
+.md-typeset .grid.cards.course-grid > ul > li:focus-within {
+  background:
+    radial-gradient(280px circle at var(--mx) var(--my), color-mix(in srgb, var(--course) 16%, transparent), transparent 70%)
+      no-repeat 0 0 / 100% 100%,
+    linear-gradient(90deg, color-mix(in srgb, var(--course) 11%, transparent), transparent 80%) no-repeat 0 0 / 100% 100%;
+}
+
+/* 序号：描边大字，悬停时填上课程色 */
+.md-typeset .grid.cards.course-grid > ul > li::before {
+  font-size: 2.1em;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--sn-accent);
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease, transform 0.45s var(--sn-ease);
+}
+
+.md-typeset .grid.cards.course-grid > ul > li:hover::before,
+.md-typeset .grid.cards.course-grid > ul > li:focus-within::before {
+  color: var(--course);
+  -webkit-text-stroke-color: var(--course);
+  transform: translateX(4px) scale(1.08);
+}
+
+.md-typeset .course-grid .course-title {
+  display: inline-block;
+  transition: color 0.25s ease, transform 0.45s var(--sn-ease), letter-spacing 0.45s var(--sn-ease);
+}
+
+.md-typeset .course-grid li:hover .course-title,
+.md-typeset .course-grid li:focus-within .course-title {
+  transform: translateX(3px);
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   全站
+   ============================================================ */
+
+/* 顶部阅读进度条 */
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sn-accent), var(--fx-gold-soft));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--sn-accent) 50%, transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* 顶栏底边一道缓缓流过的金线 */
+.md-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sn-accent), var(--fx-gold-soft), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  animation: fx-scan 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fx-scan {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* 页面大标题：笔触一样从左划出，朱砂渐变到金 */
+.md-typeset h1:not(.hero__title)::after {
+  width: 3.4rem;
+  height: 4px;
+  border-radius: 4px 1px 3px 1px;
+  background: linear-gradient(90deg, var(--sn-accent), var(--fx-gold));
+  transform-origin: left;
+  animation: fx-brush 0.9s var(--sn-ease) 0.25s backwards;
+}
+
+@keyframes fx-brush {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.md-typeset h1:not(.hero__title) {
+  animation: fx-ink-in 0.8s var(--sn-ease) backwards;
+}
+
+@keyframes fx-ink-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+}
+
+/* 内容块滚动到视野里时浮现（只在 fancy.js 运行后才隐藏） */
+.fx-js [data-fx-reveal] {
+  transition: opacity 0.7s var(--sn-ease), transform 0.7s var(--sn-ease);
+}
+
+.fx-js [data-fx-reveal]:not(.fx-in) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* 提示框：左边一道渐变 */
+.md-typeset .admonition,
+.md-typeset details {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--md-admonition-fg-color, var(--sn-accent)) 6%, transparent), transparent 40%);
+}
+
+/* 选中文字、滚动条 */
+::selection {
+  background: color-mix(in srgb, var(--sn-accent) 22%, transparent);
+}
+
+html {
+  scrollbar-color: color-mix(in srgb, var(--sn-accent) 45%, transparent) transparent;
+}
+
+/* 页脚上方一抹远山 */
+.md-footer {
+  position: relative;
+}
+
+.md-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 3.2rem;
+  background: linear-gradient(to bottom, var(--fx-mount-far), var(--fx-mount-near));
+  -webkit-mask: var(--fx-mountains-thin) center bottom / 100% 100% no-repeat;
+  mask: var(--fx-mountains-thin) center bottom / 100% 100% no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* ============================================================
+   窄屏与减少动态
+   ============================================================ */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .hero {
+    padding: 2.6rem 1rem 8.5rem;
+    border-radius: 1rem;
+  }
+
+  .md-typeset .hero::before {
+    top: 1.2rem;
+    right: 6%;
+  }
+
+  .md-typeset .hero__stats {
+    border-radius: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .hero > .fx-flecks,
+  .md-typeset .hero::before,
+  .md-typeset .hero::after,
+  .fx-mist i,
+  .md-typeset h1.hero__title,
+  .md-header::after,
+  .md-typeset h1:not(.hero__title),
+  .md-typeset h1:not(.hero__title)::after {
+    animation: none !important;
+  }
+
+  .fx-mist,
+  .fx-dust {
+    display: none;
+  }
+
+  .fx-js [data-fx-reveal]:not(.fx-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
