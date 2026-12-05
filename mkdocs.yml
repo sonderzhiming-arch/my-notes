@@ -38,6 +38,7 @@ theme:
     logo: material/notebook-edit-outline   # 左上角图标
   features:
     - navigation.tabs          # 顶部课程标签栏
+    - navigation.tabs.sticky   # 往下滚时课程标签栏仍固定在顶部
     - navigation.sections      # 左侧导航分区
     - navigation.path          # 页面标题上方的面包屑
     - navigation.footer        # 页面底部「上一页 / 下一页」
@@ -107,6 +108,7 @@ extra_javascript:
 extra_css:
   - stylesheets/extra.css     # 版式：布局、卡片、资料列表、响应式
   - stylesheets/ink.css       # 「墨笺」风格：配色、字体、细节（含深色模式）
+  - stylesheets/polish.css    # 润色层：纸纹、磨砂顶栏、进场动画、悬停动效（删掉即回到原样）
 
 copyright: © 2026 Sonder · 资料仅供学习交流
 
