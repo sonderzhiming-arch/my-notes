@@ -104,11 +104,13 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/home.js     # 首页大搜索框
+  - javascripts/fancy.js    # 华彩层的动态部分：扉页云雾与金粉、数字滚动、阅读进度条、滚动浮现
 
 extra_css:
   - stylesheets/extra.css     # 版式：布局、卡片、资料列表、响应式
   - stylesheets/ink.css       # 「墨笺」风格：配色、字体、细节（含深色模式）
   - stylesheets/polish.css    # 润色层：纸纹、磨砂顶栏、进场动画、悬停动效（删掉即回到原样）
+  - stylesheets/fancy.css     # 华彩层：水墨扉页（洒金、远山、云雾、朱日）、墨晕、流光（和 fancy.js 一起删掉即回到上一版）
 
 copyright: © 2026 Sonder · 资料仅供学习交流
 
