@@ -31,7 +31,8 @@ mkdocs serve                  # 启动本地服务器
 
 ## 样式
 
-站点用「墨笺」书卷风：`docs/stylesheets/extra.css` 管布局，`docs/stylesheets/ink.css` 管配色、字体和细节（含深色模式）。
+站点用「墨笺」书卷风：`docs/stylesheets/extra.css` 管布局，`docs/stylesheets/ink.css` 管配色、字体和细节（含深色模式），
+`docs/stylesheets/polish.css` 是润色层（纸纹、磨砂顶栏、进场动画、悬停动效），从 `mkdocs.yml` 的 `extra_css` 里去掉它就回到原来的样子。
 首页和课程页上的资料数量是手写的，增删资料后记得一起改：列表页开头的「共 N 份资料」、课程页的分类卡片、首页的课程卡片和总数。
 
 ## 部署
