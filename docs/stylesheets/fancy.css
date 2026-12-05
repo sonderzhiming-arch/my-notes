@@ -65,6 +65,7 @@
   mask: var(--fx-flecks) 0 0 / 320px 320px repeat;
   opacity: var(--fx-flecks-opacity);
   animation: fx-glint 6s ease-in-out infinite alternate;
+  will-change: opacity;
   pointer-events: none;
 }
 
@@ -150,8 +151,8 @@
   height: 4.5rem;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, var(--fx-mist), transparent 70%);
-  filter: blur(6px);
   animation: fx-drift 48s linear infinite;
+  will-change: transform;
 }
 
 .fx-mist i:nth-child(1) {
@@ -235,11 +236,9 @@
   background: linear-gradient(90deg, var(--fx-gold), transparent);
 }
 
-/* 大搜索框：一块半透明的玉 */
+/* 大搜索框：一块半透明的玉（不用磨砂：背后金粉一直在动，磨砂会每帧重算） */
 .md-typeset .hero__search {
-  background: color-mix(in srgb, var(--sn-surface) 72%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--sn-surface) 88%, transparent);
   border-radius: 999px;
 }
 
@@ -248,10 +247,8 @@
   position: relative;
   padding: 0.9rem 0.6rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--sn-surface) 55%, transparent);
+  background: color-mix(in srgb, var(--sn-surface) 80%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fx-gold) 35%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .md-typeset .hero__stats b {
@@ -332,7 +329,7 @@
   pointer-events: none;
 }
 
-/* 顶栏底边一道缓缓流过的金线 */
+/* 顶栏底边一道朱砂到金的细线（静止：顶栏是磨砂层，让它一直动会让顶栏每帧重画） */
 .md-header::after {
   content: "";
   position: absolute;
@@ -340,21 +337,9 @@
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--sn-accent), var(--fx-gold-soft), transparent);
-  background-size: 50% 100%;
-  background-repeat: no-repeat;
-  opacity: 0.7;
-  animation: fx-scan 9s linear infinite;
+  background: linear-gradient(90deg, transparent, var(--sn-accent) 30%, var(--fx-gold-soft) 70%, transparent);
+  opacity: 0.55;
   pointer-events: none;
-}
-
-@keyframes fx-scan {
-  from {
-    background-position: -100% 0;
-  }
-  to {
-    background-position: 200% 0;
-  }
 }
 
 /* 页面大标题：笔触一样从左划出，朱砂渐变到金 */
@@ -380,7 +365,6 @@
 @keyframes fx-ink-in {
   from {
     opacity: 0;
-    filter: blur(6px);
     transform: translateY(8px);
   }
 }
@@ -454,7 +438,6 @@ html {
   .md-typeset .hero::after,
   .fx-mist i,
   .md-typeset h1.hero__title,
-  .md-header::after,
   .md-typeset h1:not(.hero__title),
   .md-typeset h1:not(.hero__title)::after {
     animation: none !important;
