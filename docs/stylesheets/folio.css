@@ -1,0 +1,199 @@
+/* ============================================================
+   「书页」层：参考 Tufte 讲义和杂志排版的细节
+   三线表、卷首小注（课程 · 阅读时长）、引文、链接下划线、
+   右侧目录的朱红指示线、文末「终」字小印。
+   全是静态样式，不加任何滚动动画（删掉本文件和 folio.js 即回到上一版）
+   ============================================================ */
+
+/* ---------- 卷首小注：课程名 —— 约几分钟读完 ---------- */
+.md-typeset .folio-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--sn-muted);
+}
+
+.md-typeset .folio-course {
+  color: var(--sn-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-typeset .folio-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--sn-border-strong), transparent);
+}
+
+.md-typeset .folio-meta {
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 三线表：上下两道粗线、表头下一道细线，不要竖线和格子 ---------- */
+.md-typeset table:not([class]) {
+  border: 0;
+  border-top: 2px solid var(--sn-text);
+  border-bottom: 2px solid var(--sn-text);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.md-typeset table:not([class]) th {
+  background: transparent;
+  border-bottom: 1px solid var(--sn-text);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid color-mix(in srgb, var(--sn-border) 75%, transparent);
+}
+
+.md-typeset table:not([class]) tbody tr:first-child td {
+  border-top: 0;
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: transparent;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: color-mix(in srgb, var(--sn-accent) 5%, transparent);
+}
+
+/* ---------- 引文：上下细线、宋体、一枚淡朱红的大引号 ---------- */
+.md-typeset blockquote {
+  position: relative;
+  margin: 1.6em 0;
+  padding: 0.7em 1.2em 0.7em 2.8em;
+  border-left: 0;
+  border-top: 1px solid var(--sn-border);
+  border-bottom: 1px solid var(--sn-border);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--sn-font-serif);
+  color: var(--sn-muted);
+}
+
+.md-typeset blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.25em;
+  top: 0.05em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.2em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--sn-accent) 50%, transparent);
+}
+
+/* ---------- 正文链接：平时一道很淡的下划线，指上去朱红线从左往右铺满 ---------- */
+.md-typeset p a,
+.md-typeset li > p a,
+.md-typeset td a {
+  text-decoration: none;
+  background-image:
+    linear-gradient(var(--sn-accent), var(--sn-accent)),
+    linear-gradient(color-mix(in srgb, currentColor 26%, transparent), color-mix(in srgb, currentColor 26%, transparent));
+  background-size: 0 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.md-typeset p a:hover,
+.md-typeset li > p a:hover,
+.md-typeset td a:hover {
+  text-decoration: none;
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* ---------- 脚注：小一号、灰一点，像书页底部 ---------- */
+.md-typeset .footnote {
+  font-size: 0.68rem;
+  color: var(--sn-muted);
+}
+
+.md-typeset .footnote > hr {
+  width: 6rem;
+  margin-left: 0;
+}
+
+.md-typeset .footnote-ref {
+  color: var(--sn-accent);
+  font-weight: 700;
+}
+
+/* ---------- 图注 ---------- */
+.md-typeset figcaption {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--sn-muted);
+}
+
+/* ---------- 右侧目录：一道细竖线，当前小节用朱红短线标出 ---------- */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--secondary .md-nav--secondary > .md-nav__list {
+    border-left: 1px solid var(--sn-border);
+  }
+
+  .md-nav--secondary .md-nav__link {
+    padding-left: 0.6rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.25s ease;
+  }
+
+  .md-nav--secondary .md-nav__link--active {
+    border-left-color: var(--sn-accent);
+  }
+}
+
+/* ---------- 文末：两道细线中间一枚「终」字小印 ---------- */
+.md-typeset .folio-end {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 3.2rem 0 0.6rem;
+}
+
+.md-typeset .folio-end::before,
+.md-typeset .folio-end::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sn-border-strong));
+}
+
+.md-typeset .folio-end::after {
+  background: linear-gradient(to left, transparent, var(--sn-border-strong));
+}
+
+.md-typeset .folio-end span {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  font-family: var(--sn-font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--sn-bg);
+  background: var(--sn-accent);
+  border-radius: 0.2rem;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sn-bg) 35%, transparent);
+  transform: rotate(-4deg);
+}
+
+@media print {
+  .md-typeset .folio-head,
+  .md-typeset .folio-end {
+    display: none;
+  }
+}
