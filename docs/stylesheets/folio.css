@@ -94,8 +94,10 @@
 }
 
 /* ---------- 正文链接：平时一道很淡的下划线，指上去朱红线从左往右铺满 ---------- */
-.md-typeset p a,
-.md-typeset li > p a,
+.md-content__inner > p:not([class]) a:not(.md-button),
+.md-typeset .admonition > p a,
+.md-typeset details > p a,
+.md-typeset blockquote > p a,
 .md-typeset td a {
   text-decoration: none;
   background-image:
@@ -107,8 +109,10 @@
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
-.md-typeset p a:hover,
-.md-typeset li > p a:hover,
+.md-content__inner > p:not([class]) a:not(.md-button):hover,
+.md-typeset .admonition > p a:hover,
+.md-typeset details > p a:hover,
+.md-typeset blockquote > p a:hover,
 .md-typeset td a:hover {
   text-decoration: none;
   background-size: 100% 1px, 100% 1px;
